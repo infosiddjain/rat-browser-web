@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rat Browser website
 
-## Getting Started
+Marketing site for the Rat Browser app, built with Next.js (App Router).
 
-First, run the development server:
+| Page | Route | File |
+| --- | --- | --- |
+| Home | `/` | `app/page.tsx` |
+| Privacy policy | `/privacy` | `app/privacy/page.tsx` |
+| Contact | `/contact` | `app/contact/page.tsx` |
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Before going live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Edit `lib/site.ts`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `SITE_URL`: your website address (used for link previews).
+- `SUPPORT_EMAIL`: used by the contact form and every email link.
+- `PLAY_STORE_URL`: the "Get it on Google Play" buttons (uses the app's package name).
 
-## Learn More
+The privacy text in `lib/site.ts` is a copy of the in-app policy
+(`RatBrowserApp/src/screens/PrivacyScreen.tsx`). Keep the two in sync.
 
-To learn more about Next.js, take a look at the following resources:
+The contact form has no server: it opens the visitor's email app with the
+message filled in.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Any Next.js host works (for example Vercel: import the repo, no settings
+needed). Use `https://<your-domain>/privacy` as the privacy policy URL in
+Google Play Console.
 
-## Deploy on Vercel
+## Assets
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Font: Poppins (`app/fonts/`), the same font as the app.
+- `app/icon.svg`: site icon (the app logo).
+- `app/opengraph-image.png`: link preview image (the Play Store feature graphic).
+- `public/screens/`: app screenshots.

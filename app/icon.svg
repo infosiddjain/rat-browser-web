@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+    
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A1C02"/>
+      <stop offset="0.55" stop-color="#914110"/>
+      <stop offset="1" stop-color="#E1A140"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#FFE7C2" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#FFE7C2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+    <rect width="1024" height="1024" fill="url(#glow)"/>
+    <g fill="none" stroke="rgba(255, 240, 220, 0.16)" stroke-width="24.75">
+    <circle cx="512" cy="500" r="330"/>
+    <ellipse cx="512" cy="500" rx="148.5" ry="330"/>
+    <path d="M182 500 H842"/>
+    <path d="M224.89999999999998 335 H799.1 M224.89999999999998 665 H799.1"/>
+  </g>
+    <g transform="translate(132 227) scale(4.75)">
+    <ellipse cx="84" cy="92" rx="52" ry="4.5" fill="#000" opacity="0.2"/>
+    <rect x="52" y="66" width="8" height="21" rx="4" fill="#E2C49A" transform="rotate(22 56 66)"/><rect x="94" y="66" width="8" height="21" rx="4" fill="#E2C49A" transform="rotate(-20 98 66)"/>
+    <path d="M70 58 C54 62 44 38 28 43 C16 47 10 59 3 52" stroke="#FBEBD2" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="70" cy="56" rx="40" ry="24" fill="#FBEBD2"/>
+    <path d="M94 38 C112 35 132 44 147 56 C132 67 113 72 96 70 Z" fill="#FBEBD2"/>
+    <circle cx="101" cy="36" r="12" fill="#FBEBD2"/>
+    <circle cx="101" cy="36" r="6.5" fill="#E1A140"/>
+    <circle cx="122" cy="50" r="3.6" fill="#2B1100"/>
+    <circle cx="123.3" cy="48.7" r="1.2" fill="#fff"/>
+    <circle cx="147" cy="56" r="4.4" fill="#914110"/>
+    <path d="M138 59 L157 53 M138 61 L158 62" stroke="#2B1100" stroke-width="1.3" stroke-linecap="round" opacity="0.5"/>
+    <rect x="62" y="66" width="8" height="21" rx="4" fill="#FBEBD2" transform="rotate(-24 66 66)"/><rect x="104" y="66" width="8" height="21" rx="4" fill="#FBEBD2" transform="rotate(26 108 66)"/></g>
+  </svg>

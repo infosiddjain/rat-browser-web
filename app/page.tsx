@@ -1,69 +1,151 @@
 import Image from "next/image";
+import Link from "next/link";
+import Icon from "@/components/Icon";
+import Reveal from "@/components/Reveal";
+import StoreButton from "@/components/StoreButton";
+import { FEATURES, SCREENSHOTS } from "@/lib/site";
+
+// Raw app screenshots are 1080x2400; these are 540px-wide copies.
+const SHOT = { width: 540, height: 1200 };
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <section className="hero">
+        <div className="wrap hero-grid">
+          <div>
+            <span className="eyebrow">
+              <Icon name="shield-check" />
+              Ad blocker built in
+            </span>
+            <h1>
+              Browse <em>faster.</em>
+              <br />
+              Leave no trail.
+            </h1>
+            <p className="lead">
+              Rat Browser is a small, quick web browser that gets you where you
+              want to go, without the clutter. Ads blocked, private tabs ready,
+              and nothing about you sent anywhere.
+            </p>
+            <div className="hero-actions">
+              <StoreButton />
+              <Link className="btn btn-secondary" href="/#features">
+                See features
+                <Icon name="arrow-right" />
+              </Link>
+            </div>
+            <div className="hero-notes">
+              {["Free", "No account", "No tracking"].map(note => (
+                <span key={note}>
+                  <Icon name="check" />
+                  {note}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="hero-art" aria-hidden="true">
+            <div className="phone a">
+              <Image src="/screens/1-start.jpg" alt="" {...SHOT} priority />
+            </div>
+            <div className="phone b">
+              <Image src="/screens/3-adblock.jpg" alt="" {...SHOT} priority />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <div className="wrap">
+          <Reveal className="section-head">
+            <h2>Everything you need. Nothing you don&apos;t.</h2>
+            <p>
+              A clean browser with the features people actually use, made quick
+              and simple.
+            </p>
+          </Reveal>
+          <div className="features">
+            {FEATURES.map(f => (
+              <Reveal as="article" className="card feature" key={f.title}>
+                <div className="badge">
+                  <Icon name={f.icon} />
+                </div>
+                <h3>{f.title}</h3>
+                <p>{f.body}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="gallery">
+        <div className="wrap">
+          <Reveal className="section-head">
+            <h2>Looks good in every color</h2>
+            <p>
+              Pick a theme and a wallpaper. The whole app, splash screen
+              included, follows along.
+            </p>
+          </Reveal>
+          <div className="shots">
+            {SCREENSHOTS.map(s => (
+              <Reveal as="figure" className="shot" key={s.src}>
+                <div className="phone">
+                  <Image src={s.src} alt={s.alt} {...SHOT} />
+                </div>
+                <p>{s.caption}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="wrap">
+          <Reveal className="privacy-band">
+            <div>
+              <h2>Private by design</h2>
+              <p>
+                We don&apos;t have accounts and we don&apos;t track what you
+                browse. Your settings, history and downloads stay on your phone.
+              </p>
+              <Link className="btn btn-secondary" href="/privacy">
+                Read the privacy policy
+                <Icon name="arrow-right" />
+              </Link>
+            </div>
+            <ul>
+              {[
+                "No data collected, sold or shared",
+                "History you can turn off or clear any time",
+                "Ad blocking runs entirely on your device",
+                "No analytics or ad SDKs inside the app",
+              ].map(item => (
+                <li key={item}>
+                  <Icon name="check" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="cta">
+        <Reveal className="wrap">
+          <Image src="/logo.svg" alt="Rat Browser icon" width={88} height={88} />
+          <h2>Give Rat Browser a try</h2>
+          <p className="lead cta-lead">
+            Light on memory, quick to open, and made to be simple.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          <div className="hero-actions">
+            <StoreButton />
+            <Link className="btn btn-secondary" href="/contact">
+              Contact us
+            </Link>
+          </div>
+        </Reveal>
+      </section>
+    </>
   );
 }
