@@ -2,7 +2,7 @@ import type { IconName } from "@/components/Icon";
 
 // Change these before going live.
 export const SITE_URL = "https://ratbrowser.app"; // your website address
-export const SUPPORT_EMAIL = "support@ratbrowser.app";
+export const SUPPORT_EMAIL = "infosiddjain@gmail.com";
 export const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.ratbrowserapp";
 
