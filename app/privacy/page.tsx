@@ -3,6 +3,7 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import {
   APP_NAME,
+  DEVELOPER_NAME,
   PRIVACY_EFFECTIVE_DATE,
   PRIVACY_SECTIONS,
   PRIVACY_TOC,
@@ -11,7 +12,7 @@ import {
 
 export const metadata: Metadata = {
   title: "Privacy policy",
-  description: `${APP_NAME} does not collect, sell or share your personal information. Read the full privacy policy.`,
+  description: `How the ${APP_NAME} app and website handle your information. The app collects no personal data.`,
 };
 
 export default function PrivacyPage() {
@@ -37,9 +38,10 @@ export default function PrivacyPage() {
           <div className="summary">
             <Icon name="shield-check" />
             <p>
-              The short version: {APP_NAME} does not collect, sell or share your
-              personal information. We don&apos;t have accounts, and we don&apos;t
-              track what you browse.
+              The short version: the {APP_NAME} app does not collect, sell or
+              share your personal information. There are no accounts, no
+              analytics and no ads SDKs, and everything you do in the browser
+              stays on your phone.
             </p>
           </div>
 
@@ -55,9 +57,12 @@ export default function PrivacyPage() {
           <div className="doc-section">
             <h2 id="contact">Contact</h2>
             <p>
-              Questions about this policy? Email{" "}
+              Questions or requests about this policy? Email{" "}
               <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> or use our{" "}
               <Link href="/contact">contact page</Link>.
+            </p>
+            <p>
+              {DEVELOPER_NAME}, developer of {APP_NAME}
             </p>
           </div>
         </div>

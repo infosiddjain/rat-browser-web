@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: "A site doesn't work properly",
-    a: "Tap the shield in the address bar and turn off the ad blocker for that site. If it still breaks, report it here with the site address.",
+    a: "Try reloading the page, or open the menu and tap Desktop to switch desktop mode on or off. If it still breaks, report it here with the site address.",
   },
   {
     q: "How do I clear my history?",
-    a: "Open Settings, then History & downloads. You can delete single pages or clear everything.",
+    a: "Open Settings, then History. You can delete single pages or clear everything. Settings > Clear browsing data removes history, cookies and cache.",
   },
 ];
 
@@ -66,7 +66,7 @@ export default function ContactPage() {
             <details>
               <summary>Does {APP_NAME} track me?</summary>
               <p>
-                No. There are no accounts or analytics. See the{" "}
+                No. The app has no accounts, analytics or ad SDKs. See the{" "}
                 <Link href="/privacy">privacy policy</Link>.
               </p>
             </details>

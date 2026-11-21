@@ -1,33 +1,39 @@
 "use client";
 
-import { useState } from "react";
+import { useActionState } from "react";
+import { sendContact, type ContactState } from "@/app/actions/contact";
 import Icon, { type IconName } from "@/components/Icon";
-import { APP_NAME, SUPPORT_EMAIL } from "@/lib/site";
+import { SUPPORT_EMAIL } from "@/lib/site";
 
 const TOPICS: { value: string; label: string; icon: IconName }[] = [
   { value: "Feedback", label: "Feedback", icon: "message" },
   { value: "Bug report", label: "Report a bug", icon: "bug" },
   { value: "Feature idea", label: "Feature idea", icon: "sparkles" },
+  { value: "Privacy request", label: "Privacy", icon: "shield" },
 ];
 
-/** There is no server, so sending opens the visitor's email app. */
 export default function ContactForm() {
-  const [topic, setTopic] = useState(TOPICS[0].value);
-  const [name, setName] = useState("");
-  const [message, setMessage] = useState("");
-  const ready = message.trim().length >= 10;
+  const [state, action, pending] = useActionState<ContactState, FormData>(
+    sendContact,
+    null,
+  );
 
-  function send(e: React.FormEvent) {
-    e.preventDefault();
-    if (!ready) return;
-    const body = (name.trim() ? `From: ${name.trim()}\n\n` : "") + message.trim();
-    window.location.href =
-      `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`${APP_NAME}: ${topic}`)}` +
-      `&body=${encodeURIComponent(body)}`;
+  if (state?.ok) {
+    return (
+      <div className="card form-done" role="status">
+        <div className="badge">
+          <Icon name="check" />
+        </div>
+        <h3>Thanks, your message is on its way</h3>
+        <p>We usually reply within a few days to the email you gave us.</p>
+      </div>
+    );
   }
 
+  const err = state && !state.ok ? state : null;
+
   return (
-    <form onSubmit={send} noValidate>
+    <form action={action}>
       <div className="card">
         <span className="label">What&apos;s it about?</span>
         <div className="topics" role="radiogroup" aria-label="Topic">
@@ -38,8 +44,7 @@ export default function ContactForm() {
                 name="topic"
                 id={`topic-${i}`}
                 value={t.value}
-                checked={topic === t.value}
-                onChange={() => setTopic(t.value)}
+                defaultChecked={i === 0}
               />
               <label htmlFor={`topic-${i}`}>
                 <Icon name={t.icon} />
@@ -50,31 +55,48 @@ export default function ContactForm() {
         </div>
 
         <label htmlFor="name">Your name (optional)</label>
+        <input type="text" id="name" name="name" autoComplete="name" maxLength={100} placeholder="Jane" />
+
+        <label htmlFor="email">Your email</label>
         <input
-          type="text"
-          id="name"
-          autoComplete="name"
-          placeholder="Jane"
-          value={name}
-          onChange={e => setName(e.target.value)}
+          type="email"
+          id="email"
+          name="email"
+          autoComplete="email"
+          required
+          maxLength={200}
+          placeholder="you@example.com"
+          aria-invalid={err?.field === "email" || undefined}
         />
 
         <label htmlFor="message">Message</label>
         <textarea
           id="message"
+          name="message"
+          required
+          minLength={10}
+          maxLength={5000}
           placeholder="Tell us what's on your mind"
-          value={message}
-          onChange={e => setMessage(e.target.value)}
+          aria-invalid={err?.field === "message" || undefined}
         />
-        <p className="hint">
-          {ready
-            ? "Opens your email app with this message ready to send."
-            : "At least 10 characters."}
-        </p>
 
-        <button className="btn btn-primary" type="submit" disabled={!ready}>
+        {/* Spam trap, hidden from people. */}
+        <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
+
+        {err ? (
+          <p className="form-error" role="alert">
+            {err.error}
+          </p>
+        ) : (
+          <p className="hint">
+            We only use your email to reply. Prefer email? Write to{" "}
+            <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+          </p>
+        )}
+
+        <button className="btn btn-primary" type="submit" disabled={pending}>
           <Icon name="send" />
-          Send message
+          {pending ? "Sending..." : "Send message"}
         </button>
       </div>
     </form>

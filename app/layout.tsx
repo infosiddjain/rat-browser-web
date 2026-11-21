@@ -25,11 +25,11 @@ export const metadata: Metadata = {
     template: "%s · Rat Browser",
   },
   description:
-    "Rat Browser is a small, quick web browser with a built-in ad blocker, private tabs, themes and wallpapers. No accounts, no tracking.",
+    "Rat Browser is a small, quick web browser with private tabs, quick search, themes and wallpapers. No accounts, no tracking.",
   openGraph: {
     title: "Rat Browser: Fast & Private",
     description:
-      "A fast, private web browser with a built-in ad blocker, private tabs and themes.",
+      "A fast, private web browser with private tabs, quick search and themes.",
     siteName: "Rat Browser",
     type: "website",
   },

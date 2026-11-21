@@ -16,7 +16,7 @@ export default function Home() {
           <div>
             <span className="eyebrow">
               <Icon name="shield-check" />
-              Ad blocker built in
+              Private by design
             </span>
             <h1>
               Browse <em>faster.</em>
@@ -25,8 +25,8 @@ export default function Home() {
             </h1>
             <p className="lead">
               Rat Browser is a small, quick web browser that gets you where you
-              want to go, without the clutter. Ads blocked, private tabs ready,
-              and nothing about you sent anywhere.
+              want to go, without the clutter. Private tabs ready, no account
+              needed, and nothing about you sent anywhere.
             </p>
             <div className="hero-actions">
               <StoreButton />
@@ -49,7 +49,7 @@ export default function Home() {
               <Image src="/screens/1-start.jpg" alt="" {...SHOT} priority />
             </div>
             <div className="phone b">
-              <Image src="/screens/3-adblock.jpg" alt="" {...SHOT} priority />
+              <Image src="/screens/6-private.jpg" alt="" {...SHOT} priority />
             </div>
           </div>
         </div>
@@ -118,7 +118,7 @@ export default function Home() {
               {[
                 "No data collected, sold or shared",
                 "History you can turn off or clear any time",
-                "Ad blocking runs entirely on your device",
+                "Downloads saved straight to your phone",
                 "No analytics or ad SDKs inside the app",
               ].map(item => (
                 <li key={item}>
