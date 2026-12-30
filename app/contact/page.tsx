@@ -16,7 +16,7 @@ const FAQ = [
   },
   {
     q: "How do I clear my history?",
-    a: "Open Settings, then History. You can delete single pages or clear everything. Settings > Clear browsing data removes history, cookies and cache.",
+    a: "Open the menu, then History. You can delete single pages or clear everything. Settings > Clear browsing data also removes cookies and cache.",
   },
 ];
 
@@ -53,7 +53,8 @@ export default function ContactPage() {
               <Icon name="phone" />
             </div>
             <h3>From the app</h3>
-            <p>In {APP_NAME}, open the menu and tap Contact us.</p>
+            <p>In {APP_NAME}, open the menu, then About &amp; support, and tap
+              Contact us.</p>
           </div>
           <div className="card faq">
             <h3 className="faq-title">Quick answers</h3>
